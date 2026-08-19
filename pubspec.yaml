@@ -17,7 +17,7 @@ dependencies:
   enough_html_editor:
     git:
       url: https://github.com/linagora/enough_html_editor.git
-      ref: TF-4750-update-pass-base-url-to-WebView-load-data
+      ref: TF-4750-composer-baseurl-strict-match
 
 dev_dependencies:
   flutter_test:
