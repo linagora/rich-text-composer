@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:rich_text_composer/views/commons/colors.dart';
 
 class ColorPickerKeyboard extends StatelessWidget {
@@ -17,9 +18,9 @@ class ColorPickerKeyboard extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       child: Container(
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
-          color: Colors.white),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(4)),
+          color: RichTextColors.of(context).surface),
         padding: padding ?? const EdgeInsetsDirectional.only(
           start: 24,
           end: 24,
@@ -48,7 +49,7 @@ class ColorPickerKeyboard extends StatelessWidget {
           decoration: BoxDecoration(
             color: color,
             border: Border.all(
-              color: currentColor == color ? Colors.white : Colors.transparent,
+              color: currentColor == color ? RichTextColors.of(context).surface : Colors.transparent,
               width: 3,
             ),
           ),

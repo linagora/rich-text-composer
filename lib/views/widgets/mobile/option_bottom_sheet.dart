@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rich_text_composer/views/commons/constants.dart';
 import 'package:rich_text_composer/views/commons/image_paths.dart';
@@ -17,13 +18,14 @@ class OptionBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = RichTextColors.of(context);
     return SafeArea(
       left: ResponsiveUtils().isPortraitMobile(context),
       right: ResponsiveUtils().isPortraitMobile(context),
       top: ResponsiveUtils().isMobile(context),
       bottom: ResponsiveUtils().isMobile(context),
       child: Container(
-        color: Colors.white,
+        color: colors.surface,
         constraints: BoxConstraints(
             maxHeight: MediaQuery.of(context).size.height - 40),
         child: Column(
@@ -31,11 +33,11 @@ class OptionBottomSheet extends StatelessWidget {
           children: [
             Container(
               height: 52,
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.only(
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(16),
                   topRight: Radius.circular(16),),
-                color: Colors.white,
+                color: colors.surface,
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Row(
@@ -50,9 +52,10 @@ class OptionBottomSheet extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
+                        color: colors.text,
                       ),
                     ),
                   ),

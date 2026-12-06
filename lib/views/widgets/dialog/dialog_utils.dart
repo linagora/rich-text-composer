@@ -1,5 +1,6 @@
 
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 
 class DialogUtils {
   static DialogUtils? _instance;
@@ -16,7 +17,7 @@ class DialogUtils {
           topLeft: Radius.circular(16),
           topRight: Radius.circular(16))),
       barrierColor: Colors.black38,
-      backgroundColor: Colors.white,
+      backgroundColor: RichTextColors.of(context).surface,
       clipBehavior: Clip.antiAlias,
       isScrollControlled: true,
       useSafeArea: true,
@@ -41,7 +42,7 @@ class DialogUtils {
         return AlertDialog(
           contentPadding: EdgeInsets.zero,
           clipBehavior: Clip.antiAlias,
-          backgroundColor: Colors.white,
+          backgroundColor: RichTextColors.of(context).surface,
           shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(16))),
           content: SizedBox(
             width: 448,

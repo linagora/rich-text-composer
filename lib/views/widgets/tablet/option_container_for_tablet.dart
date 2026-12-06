@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rich_text_composer/rich_text_composer.dart';
-import 'package:rich_text_composer/views/commons/colors.dart';
 import 'package:rich_text_composer/views/commons/constants.dart';
 import 'package:rich_text_composer/views/commons/image_paths.dart';
 import 'package:rich_text_composer/views/commons/logger.dart';
@@ -31,6 +31,7 @@ class OptionContainerForTablet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     log('OptionContainerForTablet::build TITLE = $title');
+    final colors = RichTextColors.of(context);
     return ClipShadowPath(
       clipper: ClipperStack(),
       shadow: Shadow(
@@ -38,9 +39,9 @@ class OptionContainerForTablet extends StatelessWidget {
         color: Colors.grey.shade500,
       ),
       child: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.all(
+        decoration: BoxDecoration(
+          color: colors.surface,
+          borderRadius: const BorderRadius.all(
             Radius.circular(16),
           ),
         ),
@@ -80,9 +81,9 @@ class OptionContainerForTablet extends StatelessWidget {
                               const SizedBox(width: 4),
                               Text(
                                 titleBack!,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 15,
-                                  color: CommonColor.colorBlue))
+                                  color: colors.link))
                             ],
                           ),
                         ),
@@ -96,9 +97,10 @@ class OptionContainerForTablet extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       maxLines: 1,
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
+                        color: colors.text,
                       ),
                     ),
                   ),

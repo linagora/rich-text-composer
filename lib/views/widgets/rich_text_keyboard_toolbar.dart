@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:rich_text_composer/rich_text_controller.dart';
 import 'package:rich_text_composer/views/commons/colors.dart';
@@ -47,6 +48,7 @@ class RichTextKeyboardToolBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final iconFilter = RichTextColors.of(context).toolbarIconFilter;
     return Container(
       height: defaultKeyboardToolbarHeight,
       color: backgroundKeyboardToolBarColor,
@@ -66,6 +68,7 @@ class RichTextKeyboardToolBar extends StatelessWidget {
                 padding: iconPadding ?? const EdgeInsets.all(12),
                 child: SvgPicture.asset(
                   ImagePaths().icAttachmentsComposer,
+                  colorFilter: iconFilter,
                   fit: BoxFit.fill,
                   package: packageName,
                 ),
@@ -78,6 +81,7 @@ class RichTextKeyboardToolBar extends StatelessWidget {
                 padding: iconPadding ?? const EdgeInsets.all(12),
                 child: SvgPicture.asset(
                   ImagePaths().icInsertImage,
+                  colorFilter: iconFilter,
                   fit: BoxFit.fill,
                   package: packageName,
                 ),
@@ -90,6 +94,7 @@ class RichTextKeyboardToolBar extends StatelessWidget {
                 padding: iconPadding ?? const EdgeInsets.all(12),
                 child: SvgPicture.asset(
                   ImagePaths().icRichText,
+                  colorFilter: iconFilter,
                   fit: BoxFit.fill,
                   package: packageName,
                 ),

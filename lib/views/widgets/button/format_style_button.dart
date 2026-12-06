@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rich_text_composer/views/commons/colors.dart';
 
 typedef OnFormatStyleButtonTapAction = Function();
 
@@ -24,13 +24,14 @@ class FormatStyleButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = RichTextColors.of(context);
     return Material(
       type: MaterialType.transparency,
       child: InkWell(
         onTap: onTapAction,
         child: Container(
           color: isSelected
-            ? CommonColor.colorBackgroundSelect
+            ? colors.selectedBackground
             : Colors.transparent,
           padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 10),
           height: double.infinity,
@@ -41,8 +42,8 @@ class FormatStyleButton extends StatelessWidget {
               iconAsset,
               colorFilter: ColorFilter.mode(
                 isSelected
-                  ? CommonColor.colorIconSelect
-                  : iconColor ?? CommonColor.colorIconSelect,
+                  ? colors.selectedIcon
+                  : iconColor ?? colors.icon,
                 BlendMode.srcIn
               ),
               package: packageName,

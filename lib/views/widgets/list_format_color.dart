@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:rich_text_composer/rich_text_composer.dart';
-import 'package:rich_text_composer/views/commons/colors.dart';
 import 'package:rich_text_composer/views/commons/constants.dart';
 import 'package:rich_text_composer/views/commons/image_paths.dart';
 import 'package:rich_text_composer/views/commons/responsive_utils.dart';
@@ -42,7 +42,7 @@ class ListFormatColor extends StatelessWidget {
                   child: FormatStyleButton(
                     key: const Key('foreground_color_button'),
                     iconAsset: ImagePaths().icTextColor,
-                    iconColor: richTextController.selectedTextColor.value,
+                    iconColor: RichTextColors.of(context).textColorIcon(richTextController.selectedTextColor.value),
                     onTapAction: () {
                       if (ResponsiveUtils().isMobile(context)) {
                         _handleSelectForegroundColorAction(context);
@@ -63,7 +63,7 @@ class ListFormatColor extends StatelessWidget {
                     key: const Key('background_color_button'),
                     iconAsset: ImagePaths().icBackgroundColor,
                     iconColor: richTextController.selectedTextBackgroundColor.value == Colors.white
-                      ? CommonColor.colorIconSelect
+                      ? RichTextColors.of(context).icon
                       : richTextController.selectedTextBackgroundColor.value,
                     onTapAction: () {
                       if (ResponsiveUtils().isMobile(context)) {
