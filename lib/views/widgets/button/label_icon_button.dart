@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:rich_text_composer/views/commons/colors.dart';
 
 typedef OnLabelIconButtonButtonTapAction = Function();
 
@@ -34,8 +34,8 @@ class LabelIconButton extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               maxLines: 1,
               textAlign: TextAlign.center,
-              style: const TextStyle(
-                color: CommonColor.colorIconSelect,
+              style: TextStyle(
+                color: RichTextColors.of(context).icon,
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
               ),

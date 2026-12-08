@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-import 'package:rich_text_composer/views/commons/colors.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 
 class BorderContainer extends StatelessWidget {
 
@@ -17,7 +17,7 @@ class BorderContainer extends StatelessWidget {
       height: 44,
       decoration: BoxDecoration(
         borderRadius: const BorderRadius.all(Radius.circular(8),),
-        border: Border.all(color: CommonColor.colorBorderGray)),
+        border: Border.all(color: RichTextColors.of(context).border)),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(8.0),
         child: child,

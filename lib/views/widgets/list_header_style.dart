@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:rich_text_composer/views/commons/colors.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 
 import '../../models/types.dart';
 
@@ -12,6 +12,7 @@ class ListHeaderStyle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = RichTextColors.of(context);
     return ListView.builder(
       itemCount: HeaderStyleType.values.length,
       shrinkWrap: true,
@@ -25,7 +26,7 @@ class ListHeaderStyle extends StatelessWidget {
             onTap: () => itemSelected.call(item),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
-              child: _buildItemDropdown(item),
+              child: _buildItemDropdown(colors, item),
             )
           ),
         );
@@ -33,17 +34,18 @@ class ListHeaderStyle extends StatelessWidget {
     );
   }
 
-  Widget _buildItemDropdown(HeaderStyleType headerStyle) {
+  Widget _buildItemDropdown(RichTextColors colors, HeaderStyleType headerStyle) {
     switch (headerStyle) {
       case HeaderStyleType.blockquote:
         return Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
                 border: BorderDirectional(
                     start: BorderSide(
-                        color: CommonColor.colorStyleBlockQuote,
+                        color: colors.blockQuote,
                         width: 5.0))),
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: _buildHeaderStyle(
+                colors,
                 headerStyle.styleName,
                 headerStyle.textSize,
                 headerStyle.fontWeight));
@@ -52,28 +54,30 @@ class ListHeaderStyle extends StatelessWidget {
             decoration: BoxDecoration(
                 borderRadius: const BorderRadius.all(Radius.circular(4)),
                 border: Border.all(
-                    color: CommonColor.colorBorderStyleCode,
+                    color: colors.codeBorder,
                     width: 1.0),
-                color: CommonColor.colorBackgroundStyleCode),
+                color: colors.codeBackground),
             padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8),
             child: _buildHeaderStyle(
+                colors,
                 headerStyle.styleName,
                 headerStyle.textSize,
                 headerStyle.fontWeight));
       default:
         return _buildHeaderStyle(
+            colors,
             headerStyle.styleName,
             headerStyle.textSize,
             headerStyle.fontWeight);
     }
   }
 
-  Widget _buildHeaderStyle(String name, double size, FontWeight fontWeight) {
+  Widget _buildHeaderStyle(RichTextColors colors, String name, double size, FontWeight fontWeight) {
     return Text(name,
         style: TextStyle(
             fontSize: size,
             fontWeight: fontWeight,
-            color: Colors.black),
+            color: colors.text ?? Colors.black),
         maxLines: 1,
         softWrap: true,
         overflow: TextOverflow.ellipsis);

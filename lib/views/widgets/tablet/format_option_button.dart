@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rich_text_composer/views/commons/rich_text_colors.dart';
 import 'package:flutter_portal/flutter_portal.dart' as portal;
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:rich_text_composer/rich_text_composer.dart';
@@ -64,6 +65,7 @@ class _FormatOptionButtonState extends State<FormatOptionButton> {
           padding: widget.iconPadding ?? const EdgeInsets.all(12),
           child: SvgPicture.asset(
             ImagePaths().icRichText,
+            colorFilter: RichTextColors.of(context).toolbarIconFilter,
             fit: BoxFit.fill,
             package: packageName,
           ),
